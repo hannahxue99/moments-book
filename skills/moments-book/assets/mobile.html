@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · 手机版</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'">
+<style>
+figure{position:relative}
+figcaption{font:600 18px serif;text-align:center;padding:6px 0;color:inherit}
+header{overflow-wrap:anywhere}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#182942;color:#fdf9ed;font:16px -apple-system,system-ui,sans-serif}
+header,figure{max-width:740px;margin:0 auto}
+header{padding:16px 13px;text-align:left;line-height:26px}
+strong{letter-spacing:2px}
+small{float:right;letter-spacing:1px}
+main{padding:0 8px}
+figure{padding:0 0 14px}
+img{display:block;width:100%;height:auto;box-shadow:0 3px 10px #0d192c}
+#mode,#vertical,.toggle{display:none}
+@supports (scroll-snap-type:x mandatory){
+#mode,#vertical{display:block;position:absolute;left:0;top:0;opacity:0;width:1px;height:1px}
+.toggle{display:block;width:fit-content;text-align:center;margin:0 auto 16px;cursor:pointer;border:1px solid #7c90ab;border-radius:30px;padding:3px;font-size:14px;user-select:none}
+.toggle label{cursor:pointer;display:inline-block;padding:7px 24px;border-radius:25px}
+#mode:focus-visible+.toggle{outline:2px solid #ffe299}
+#mode:not(:checked)+.toggle .down,#mode:checked+.toggle .side{background:#fcf8ed;color:#183556;font-weight:600}
+#mode:checked~main{padding:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+#mode:checked~main figure{flex:0 0 100%;max-width:none;min-width:0;padding:0 8px 12px;scroll-snap-align:center;scroll-snap-stop:always}
+#mode:checked~main img{margin:auto;max-width:740px}
+}
+@media print{body,html{background:white}header,.toggle,#mode,#vertical{display:none!important}main{display:block!important;overflow:visible!important;padding:0!important}figure{padding:0!important;break-after:page}img{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><small>共 __COUNT__ 页</small><strong>__TITLE__</strong></header>
+<input type="radio" name="direction" id="vertical" checked><input type="radio" name="direction" id="mode">
+<div class="toggle"><label for="vertical" class="down">上下滑动</label><label for="mode" class="side">左右翻页</label></div>
+<main>
+__PAGES__
+</main></body></html>

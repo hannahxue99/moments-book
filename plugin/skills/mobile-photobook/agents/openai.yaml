@@ -1,0 +1,4 @@
+interface:
+  display_name: "时光成册 · Moments Book"
+  short_description: "用选中的照片制作手机版、Mac 翻页版和 PDF 相册"
+  default_prompt: "用 $mobile-photobook 把我刚选的照片做成一本相册，返回 PDF 和离线翻页版。"

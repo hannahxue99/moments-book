@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:1fr auto;background:radial-gradient(ellipse at 50% 40%,#3e4a43,#1a2421 78%);color:#f7f1e2;font:15px system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:pointer;min-height:0}
+#book{position:absolute;top:50%;left:50%;perspective:2400px;transform-style:preserve-3d}
+.sheet,.leaf{position:absolute;top:0;height:100%;width:var(--w);pointer-events:none}
+.sheet{background-color:#fcf7ee;box-shadow:0 10px 26px #060b0966,0 2px 2px #c4b79a,0 4px 1px #695f4c;overflow:hidden}
+.sheet img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.sheet:after{position:absolute;content:"";inset:0;pointer-events:none}
+.left:after{background:linear-gradient(90deg,transparent 92%,#47270813 98%,#2c130934)}
+.right:after{background:linear-gradient(90deg,#2c130932,#4727080e 2%,transparent 8%)}
+.leaf{transform-origin:0 50%;transform-style:preserve-3d;z-index:3}
+.leaf .sheet{backface-visibility:hidden;-webkit-backface-visibility:hidden;left:0;box-shadow:none}
+.back{transform:rotateY(180deg)}
+.leaf .sheet:before{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#17140c77,transparent 82%);opacity:var(--dim)}
+footer{width:min(660px,100%);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 18px 15px}
+button{background:none;border:1px solid #d4d4b95e;color:inherit;cursor:pointer;width:44px;height:44px;border-radius:50%;font:24px Georgia;flex-shrink:0}
+button:disabled{opacity:.23;cursor:default}button:hover:enabled{background:#ffffff15}
+input{width:100%;margin:0;height:32px;min-width:50px;cursor:pointer;accent-color:#dec395}
+output{font:15px Georgia,serif;min-width:82px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:480px){footer{padding:5px 10px 10px;gap:10px}}
+@media(max-height:500px){footer{height:40px;padding:0 12px 6px}button{width:34px;height:34px;font-size:20px}}
+</style>
+<main aria-label="左右滑动或点按两侧翻页"><div id="book"></div><noscript>请在支持 JavaScript 的浏览器中打开此文件。</noscript></main>
+<footer><button id="prev" aria-label="上一页">‹</button><input type="range" id="seek" min="1" max="__COUNT__" value="1" aria-label="跳到书页"><output aria-live="polite"></output><button id="next" aria-label="下一页">›</button></footer>
+<script>
+'use strict';
+const pages=__PAGES__, m=document.querySelector('main');
+const aspect=__WIDTH__/__HEIGHT__;
+const $=s=>document.querySelector(s),book=$('#book'),stage=m,prev=$('#prev'),next=$('#next'),seek=$('#seek'),out=$('output'),N=pages.length;
+let pos=0,two=false,w=0,h=0,drag=null,turn=null,raf=null;
+const norm=n=>Math.min(N-1,Math.max(0,two&&n>0&&n<N-1&&!(n%2)?n-1:n));
+const pair=n=>two&&n!==0&&n!==N-1;
+const adjacent=d=>norm(pos+(d===1?(pair(pos)?2:1):two&&pos>1?-2:-1));
+const shift=n=>two?(n===0?-w*.5:n===N-1?w*.5:0):0;
+function move(x){book.style.transform='translate3d(calc(-50% + '+x+'px),-50%,0)'}
+function sheet(parent,n,x,extra=''){
+ if(n<0||n>=N)return;
+ const s=document.createElement('div');s.className='sheet '+extra+(two&&n&&n<N-1?(n%2?' left':' right'):'');
+ const image=new Image();image.src=pages[n];image.alt='第 '+(n+1)+' 页';image.draggable=false;s.append(image);s.style.left=x+'px';parent.append(s)
+}
+function show(){
+ book.replaceChildren();move(shift(pos));sheet(book,pos,two&&pos===0?w:0);
+ if(pair(pos))sheet(book,pos+1,w);
+ prev.disabled=pos===0;next.disabled=pos===N-1;seek.value=pos+1;
+ out.textContent=(pos+1)+(pair(pos)?' – '+(pos+2):'')+' / '+N
+}
+function resize(){
+ cancelAnimationFrame(raf);drag=turn=null;
+ const sw=stage.clientWidth,sh=stage.clientHeight;two=sw>sh*1.04;
+ pos=norm(pos);w=Math.max(1,Math.min((sw-(two?26:12))/(two?2:1),(sh-28)*aspect));h=w/aspect;
+ book.style.setProperty('--w',w+'px');book.style.width=w*(two?2:1)+'px';book.style.height=h+'px';show()
+}
+function begin(d){
+ const to=adjacent(d);if(to===pos)return false;
+ const from=d>0?pos:to,later=d>0?to:pos;
+ book.replaceChildren();
+ if(two){if(from)sheet(book,from,0);if(later<N-1)sheet(book,later+1,w)}
+ else sheet(book,later,0);
+ const leaf=document.createElement('div');leaf.className='leaf';leaf.style.left=(two?w:0)+'px';book.append(leaf);
+ sheet(leaf,two&&from>0?from+1:from,0);
+ if(two)sheet(leaf,later,0,'back');
+ turn={leaf,to,d,p:0};paint(0);return true
+}
+function paint(p){
+ turn.p=p;
+ const v=turn.d>0?p:1-p,k=Math.sin(v*Math.PI);
+ turn.leaf.style.transform='rotateY('+(-(two?180:92)*v)+'deg)';
+ turn.leaf.style.setProperty('--dim',k.toFixed(3));
+ move(shift(pos)*(1-p)+shift(turn.to)*p)
+}
+function finish(commit){
+ if(!turn)return;
+ const init=turn.p,finishAt=commit?1:0,start=performance.now();
+ const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(115,Math.abs(finishAt-init)*(two?560:400));
+ function frame(t){
+  const k=Math.max(0,Math.min(1,(t-start)/duration));
+  if(k<1){paint(init+(finishAt-init)*(.5-.5*Math.cos(Math.PI*k)));raf=requestAnimationFrame(frame)}
+  else{if(commit)pos=turn.to;turn=null;raf=null;show()}
+ }
+ raf=requestAnimationFrame(frame)
+}
+function step(d){if(!turn&&!drag&&begin(d))finish(true)}
+stage.onpointerdown=e=>{
+ if(e.button!==0||turn||drag||!e.isPrimary)return;
+ drag={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()};stage.setPointerCapture(e.pointerId)
+};
+stage.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=drag.x-e.clientX;
+ if(!turn&&Math.abs(dx)>9&&Math.abs(dx)>Math.abs(e.clientY-drag.y))begin(dx>0?1:-1);
+ if(turn)paint(Math.min(1,Math.max(0,dx*turn.d/w)))
+};
+stage.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=drag.x-e.clientX,dy=Math.abs(e.clientY-drag.y),dt=performance.now()-drag.t;drag=null;
+ if(turn)finish(turn.p>.23||turn.d*dx>24&&dt<350);
+ else if(Math.abs(dx)>24&&Math.abs(dx)>dy)step(dx>0?1:-1);
+ else if(Math.abs(dx)<10&&dy<10)step(e.clientX<innerWidth*.5?-1:1)
+};
+stage.onpointercancel=stage.onlostpointercapture=()=>{if(drag){drag=null;finish(false)}};
+next.onclick=()=>step(1);prev.onclick=()=>step(-1);
+seek.oninput=()=>{cancelAnimationFrame(raf);turn=drag=null;pos=norm(+seek.value-1);show()};
+onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
+onresize=resize;resize()
+</script></html>

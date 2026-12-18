@@ -1,0 +1,25 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Creativity",
+    "composerIcon": "./assets/book.svg",
+    "defaultPrompt": [
+      "只用我刚刚附加的照片，按故事做一本相册，给我 PDF 和离线翻页版。",
+      "用第一张做封面，最后一张做封底。只去掉完全重复的照片，其余都留着。",
+      "保留这本相册的选片，放大指定的合影，另存一版。"
+    ],
+    "displayName": "时光成册 · Moments Book",
+    "logo": "./assets/book.svg",
+    "longDescription": "将本次附加的照片按故事组织成册，保留有意义的不同动作，去掉完全重复的照片。支持指定封面、调整照片顺序和按页改稿。适用于能读取附件并执行代码的 Codex 任务。无需连接整个手机相册。",
+    "shortDescription": "选几张照片，做一本可以翻看的相册",
+    "developerName": "Workspace upload"
+  },
+  "name": "moments-book",
+  "version": "1.1.2",
+  "description": "在 Codex 里把你主动选择的照片做成离线翻页相册和 PDF。",
+  "author": {
+    "name": "Workspace upload"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

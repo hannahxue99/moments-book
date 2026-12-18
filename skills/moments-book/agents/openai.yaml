@@ -1,0 +1,4 @@
+interface:
+  display_name: "时光成册 · Moments Book"
+  short_description: "从图库按时段或主题精选照片，制作翻页相册、纸质印刷册或纪念影片"
+  default_prompt: "用 $moments-book 把这批照片按故事编成一本离线翻页相册，先统计数量和大小，再选片和排版。"
