@@ -2,11 +2,23 @@
 
 把照片编成一本离线翻页相册，生成印刷稿，或配上录像剪成短片。
 
-[一页介绍 PDF](docs/Moments-Book.pdf) · [更多用法](skills/moments-book/references/examples.md)
+**[从 GitHub 下载 ZIP](https://github.com/hannahxue99/moments-book/archive/refs/heads/main.zip)** · [一页介绍 PDF](docs/Moments-Book.pdf) · [更多用法](skills/moments-book/references/examples.md)
 
-**手机**里打开 Codex，在支持附件和代码执行的私有云端任务中选用「时光成册」。只处理你主动上传的照片，可生成手机版、电脑翻页版和阅读版 PDF。
+## 在 Mac 上开始
 
-**Mac** 上用 Codex 的 `$moments-book` 或 Claude Code 的 `/moments-book`。指定文件夹或连接已解锁、受信任的 iPhone，在本机选片、排版、检查印刷清晰度或剪片。
+把下面这段话发给能联网并访问本机文件的 Codex 或 Claude Code。
+
+> 请从 https://github.com/hannahxue99/moments-book 下载并检查 `skills/moments-book` 整个目录，安装为当前工具的用户级 Skill。已有版本先备份。检查依赖，用编号 5826 的模拟图做一本翻页相册和 PDF，先不读取我的图库。
+
+也可以点上方下载链接或 **Code → Download ZIP**，在 Mac 上解压，用助手打开项目文件夹。需要安装的是 [skills/moments-book](skills/moments-book) 整个目录，保留其中的脚本、模板和参考资料。首次使用请检查[运行环境](skills/moments-book/references/hosts.md)。
+
+安装后，给助手指定一个照片文件夹。使用 Codex 时可以说
+
+> 用 $moments-book 把这个文件夹里的照片做成一本周末小册。先给我看分组，全家福做封面，原片不动。
+
+在 Claude Code 中以 `/moments-book` 开头，后面接同样的要求。整理 iPhone 照片时，请用数据线连接 Mac，解锁并信任这台电脑。
+
+**手机端**另需有权使用相应的 Codex 插件及支持附件和代码执行的云端任务。仓库包含[手机插件源码](plugin/)，下载代码不会自动开通插件。手机端只处理主动上传的照片，不能直接扫描系统图库。
 
 ## 可以直接这样说
 
