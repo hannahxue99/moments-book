@@ -4,6 +4,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,12 +18,37 @@ PLUGIN = ROOT / 'plugin/skills/mobile-photobook'
 
 
 class ReaderTest(unittest.TestCase):
-    def test_same_source(self):
+    def test_shared_renderer(self):
+        # Host instructions differ. Only rendering code and templates are shared.
         for name in ('assets/mobile.html', 'assets/flipbook.html',
-                     'scripts/selected.py', 'references/selected.md'):
+                     'scripts/selected.py'):
             self.assertEqual((FULL / name).read_bytes(), (PLUGIN / name).read_bytes(), name)
 
+    def test_direct_skill_without_plugin(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            skill = tmp / "skills/moments-book"
+            shutil.copytree(FULL, skill)
+            work = tmp / "private sample"
+            cmd = [sys.executable, "-I", skill / "scripts/demo.py", work, "5826", "--attachments"]
+            run = subprocess.run(cmd, cwd=tmp, check=True, capture_output=True, text=True)
+            stats, result = map(json.loads, run.stdout.splitlines())
+            self.assertEqual(stats["duplicates"], [["p007", "p002"]])
+            self.assertEqual((stats["received"], result["selected"], result["pages"]), (7, 6, 6))
+            mobile, desktop, pdf = [work / f for f in result["files"]]
+            self.assertEqual(len(PdfReader(pdf, strict=True).pages), 6)
+            for page in mobile, desktop:
+                self.assertIn("5826", page.read_text())
+                self.assertEqual(page.read_text().count("data:image/jpeg;base64,"), 6)
+            self.assertNotIn("<script", mobile.read_text())
+            self.assertNotEqual(subprocess.run(cmd, cwd=tmp, capture_output=True).returncode, 0)
+
     def test_book(self):
+        for root in (FULL, PLUGIN):
+            with self.subTest(root=root):
+                self.check_book(root)
+
+    def check_book(self, root):
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             work = tmp / 'private-editions'
@@ -32,7 +58,7 @@ class ReaderTest(unittest.TestCase):
                 Image.new('RGB', (400, 300), (70, 60 + n * 25, 110)).save(path)
                 files.append(path)
             def run(action, *args, fail=False):
-                result = subprocess.run([sys.executable, PLUGIN / 'scripts/selected.py',
+                result = subprocess.run([sys.executable, root / 'scripts/selected.py',
                                          action, work, *args], capture_output=True, text=True)
                 if fail:
                     self.assertNotEqual(result.returncode, 0)

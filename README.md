@@ -1,6 +1,13 @@
 # 时光成册 · Moments Book
 
-把照片编成一本离线翻页相册，生成印刷稿，或配上录像剪成短片。
+把旅行、毕业典礼或一整年的照片，排成一本能从头翻到尾的书。哪张做封面、哪些照片放在同一页，随时可以用一句话改。还可以把照片和录像剪成一部纪念影片。
+
+**同一个 Skill，两种用法。** 都从 GitHub 获取 [skills/moments-book](skills/moments-book)，无需安装插件。
+
+| 想做什么 | 在哪里做 | 可以拿到什么 |
+| --- | --- | --- |
+| 整理电脑里的照片，或通过数据线读取 iPhone | Mac 上的 Codex 或 Claude Code | 选片和校样、离线翻页相册、通过印前检查的 PDF，或纪念影片 |
+| 手选几张照片做电子册 | 手机或电脑发起的私有 Codex Cloud 任务 | 手机版 HTML、电脑翻页 HTML 和阅读 PDF |
 
 **[从 GitHub 下载 ZIP](https://github.com/hannahxue99/moments-book/archive/refs/heads/main.zip)** · [一页介绍 PDF](docs/Moments-Book.pdf) · [更多用法](skills/moments-book/references/examples.md)
 
@@ -18,9 +25,19 @@
 
 在 Claude Code 中以 `/moments-book` 开头，后面接同样的要求。整理 iPhone 照片时，请用数据线连接 Mac，解锁并信任这台电脑。
 
-**手机端**另需有权使用相应的 Codex 插件及支持附件和代码执行的云端任务。仓库包含[手机插件源码](plugin/)，下载代码不会自动开通插件。手机端只处理主动上传的照片，不能直接扫描系统图库。
+## 在手机上用 Codex 云端制作
 
-[手机使用指南](docs/mobile.md) · [支持与反馈](docs/support.md) · [手机插件隐私政策](docs/privacy.md) · [手机插件使用条款](docs/terms.md)
+有可用的私有云环境时，先把这句话发给 Codex，**不用先上传照片**。
+
+> 请从 https://github.com/hannahxue99/moments-book 获取完整的 skills/moments-book 目录，检查后按 SKILL.md 直接使用。用模拟图试做编号 5826 的附件版电子册，给我手机版和 PDF，不读取我的照片。
+
+收到并打开样册后，在同一任务中手选照片，试试这样说。
+
+> 只用我刚附上的照片，做一本《周末去看海》。第一张做封面，日落和合影放在一起。给我手机版和 PDF。
+
+首次使用 Codex Cloud 需先在网页或桌面端创建并发布云环境。任务要能获取代码（或已备好仓库）、读到上传的原文件、运行 Python 并私下交付成品。云端不能直接浏览手机图库。若照片不能上传，请在 Mac 本地制作。云端制作影片或印刷稿另需完整版环境。
+
+[云端使用指南](docs/mobile.md) · [支持与反馈](docs/support.md)
 
 ## 可以直接这样说
 
@@ -44,7 +61,7 @@
 
 > 把本仓库的 skills/moments-book 整个目录安装为用户级 Skill，备份已有版本。检查依赖，只用模拟图试做一本编号 5826 的样册。
 
-[Mac 完整版](skills/moments-book/SKILL.md)默认安装在 `~/.codex/skills/moments-book`。Claude Code 可让 `~/.claude/skills/moments-book` 指向同一目录。[手机插件](plugin/skills/mobile-photobook/SKILL.md)独立安装，无法直接扫描手机图库。
+[Mac 完整版](skills/moments-book/SKILL.md)默认安装在 `~/.codex/skills/moments-book`。Claude Code 可让 `~/.claude/skills/moments-book` 指向同一目录。云端任务可直接读取同一目录的 SKILL.md，无需永久安装。
 
 原片只读，改稿另存。离线相册内嵌照片，影片可能包含原声，分享前请确认内容。选片索引含文件名和备选图，留在私有项目中。
 
