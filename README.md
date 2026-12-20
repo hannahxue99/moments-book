@@ -7,7 +7,7 @@
 | 想做什么 | 在哪里做 | 可以拿到什么 |
 | --- | --- | --- |
 | 整理电脑里的照片，或通过数据线读取 iPhone | Mac 上的 Codex 或 Claude Code | 选片和校样、离线翻页相册、通过印前检查的 PDF，或纪念影片 |
-| 手选几张照片做电子册 | 手机或电脑发起的私有 Codex Cloud 任务 | 手机版 HTML、电脑翻页 HTML 和阅读 PDF |
+| 手选几张照片做电子册 | 能读取附件、运行 Python 并返回文件的云端 AI 助手（可试用） | 手机版 HTML、电脑翻页 HTML 和阅读 PDF |
 
 **[从 GitHub 下载 ZIP](https://github.com/hannahxue99/moments-book/archive/refs/heads/main.zip)** · [一页介绍 PDF](docs/Moments-Book.pdf) · [更多用法](skills/moments-book/references/examples.md)
 
@@ -25,9 +25,9 @@
 
 在 Claude Code 中以 `/moments-book` 开头，后面接同样的要求。整理 iPhone 照片时，请用数据线连接 Mac，解锁并信任这台电脑。
 
-## 在手机上用 Codex 云端制作
+## 在手机或电脑上试做云端相册
 
-有可用的私有云环境时，先把这句话发给 Codex，**不用先上传照片**。
+云端不限于某一家 AI 助手。选一个能读取项目文件和照片、运行 Python、提供成品下载的私有任务。先发这段话，**不用上传自己的照片**。
 
 > 请从 https://github.com/hannahxue99/moments-book 获取完整的 skills/moments-book 目录，检查后按 SKILL.md 直接使用。用模拟图试做编号 5826 的附件版电子册，给我手机版和 PDF，不读取我的照片。
 
@@ -35,7 +35,9 @@
 
 > 只用我刚附上的照片，做一本《周末去看海》。第一张做封面，日落和合影放在一起。给我手机版和 PDF。
 
-首次使用 Codex Cloud 需先在网页或桌面端创建并发布云环境。任务要能获取代码（或已备好仓库）、读到上传的原文件、运行 Python 并私下交付成品。云端不能直接浏览手机图库。若照片不能上传，请在 Mac 本地制作。云端制作影片或印刷稿另需完整版环境。
+若助手无法打开 GitHub，可在支持的私有工作区预先放好完整的 `skills/moments-book` 目录。云端只能处理你指定的文件，不能直接扫描手机图库。想让照片留在本机，请选 Mac 本地制作。
+
+**验证范围**　电子册脚本已在 Mac 独立运行。各云端平台从上传到下载的完整流程尚未实测。制作影片或印刷稿还需配齐完整版环境。
 
 [云端使用指南](docs/mobile.md) · [支持与反馈](docs/support.md)
 
